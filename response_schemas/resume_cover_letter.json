@@ -1,0 +1,42 @@
+{
+  "agent_id": "69a298120082f39a3a37ce5f",
+  "agent_name": "Resume and Cover Letter Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "applications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "job_title": { "type": "string" },
+            "company_name": { "type": "string" },
+            "tailored_resume": { "type": "string" },
+            "cover_letter": { "type": "string" },
+            "ats_keywords_used": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "resume_highlights": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "customization_notes": { "type": "string" }
+          },
+          "required": ["job_title", "company_name", "tailored_resume", "cover_letter", "ats_keywords_used", "resume_highlights", "customization_notes"],
+          "additionalProperties": false
+        }
+      },
+      "general_resume_tips": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "required": ["applications", "general_resume_tips"],
+    "additionalProperties": false
+  },
+  "sample_fields": ["applications", "general_resume_tips"]
+}

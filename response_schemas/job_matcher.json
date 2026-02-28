@@ -1,0 +1,41 @@
+{
+  "agent_id": "69a29812dd5a942ec2a6e75e",
+  "agent_name": "Job Matcher Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "matched_jobs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "job_title": { "type": "string" },
+            "company_name": { "type": "string" },
+            "location": { "type": "string" },
+            "portal_source": { "type": "string" },
+            "match_score": { "type": "number" },
+            "key_requirements": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "match_explanation": { "type": "string" },
+            "job_description_summary": { "type": "string" },
+            "experience_level": { "type": "string" },
+            "salary_range": { "type": "string" },
+            "job_url": { "type": "string" }
+          },
+          "required": ["job_title", "company_name", "location", "portal_source", "match_score", "key_requirements", "match_explanation", "job_description_summary", "experience_level", "salary_range", "job_url"],
+          "additionalProperties": false
+        }
+      },
+      "total_jobs_found": { "type": "number" },
+      "search_summary": { "type": "string" }
+    },
+    "required": ["matched_jobs", "total_jobs_found", "search_summary"],
+    "additionalProperties": false
+  },
+  "sample_fields": ["matched_jobs", "total_jobs_found", "search_summary"]
+}

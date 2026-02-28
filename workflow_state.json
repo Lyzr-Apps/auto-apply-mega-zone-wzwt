@@ -1,0 +1,51 @@
+{
+  "agents": {
+    "Job Matcher Agent": {
+      "agent_id": "69a29812dd5a942ec2a6e75e",
+      "node_id": "job_matcher_agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "Resume and Cover Letter Agent": {
+      "agent_id": "69a298120082f39a3a37ce5f",
+      "node_id": "resume_agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "Skill Analyzer Agent": {
+      "agent_id": "69a298123ce1cadc5d8c9933",
+      "node_id": "skill_analyzer_agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "Job Application Manager": {
+      "agent_id": "69a29832b465805dc60ec97f",
+      "node_id": "manager_agent",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69a29812dd5a942ec2a6e75e",
+        "69a298120082f39a3a37ce5f",
+        "69a298123ce1cadc5d8c9933"
+      ]
+    },
+    "Auto-Apply Agent": {
+      "agent_id": "69a29832e5f04a341499c6b1",
+      "node_id": "auto_apply_agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    }
+  },
+  "agent_ids": [
+    "69a29812dd5a942ec2a6e75e",
+    "69a298120082f39a3a37ce5f",
+    "69a298123ce1cadc5d8c9933",
+    "69a29832b465805dc60ec97f",
+    "69a29832e5f04a341499c6b1"
+  ]
+}

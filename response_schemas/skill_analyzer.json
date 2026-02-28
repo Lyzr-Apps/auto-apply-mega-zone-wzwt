@@ -1,0 +1,72 @@
+{
+  "agent_id": "69a298123ce1cadc5d8c9933",
+  "agent_name": "Skill Analyzer Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "overall_skill_score": { "type": "number" },
+      "skill_categories": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category_name": { "type": "string" },
+            "score": { "type": "number" },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "skill_name": { "type": "string" },
+                  "score": { "type": "number" },
+                  "proficiency_level": { "type": "string" },
+                  "gap_identified": { "type": "boolean" }
+                },
+                "required": ["skill_name", "score", "proficiency_level", "gap_identified"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["category_name", "score", "skills"],
+          "additionalProperties": false
+        }
+      },
+      "skill_gaps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "skill_name": { "type": "string" },
+            "current_level": { "type": "string" },
+            "required_level": { "type": "string" },
+            "priority": { "type": "string" },
+            "recommended_resources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "resource_name": { "type": "string" },
+                  "platform": { "type": "string" },
+                  "resource_type": { "type": "string" },
+                  "estimated_duration": { "type": "string" },
+                  "url": { "type": "string" }
+                },
+                "required": ["resource_name", "platform", "resource_type", "estimated_duration", "url"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["skill_name", "current_level", "required_level", "priority", "recommended_resources"],
+          "additionalProperties": false
+        }
+      },
+      "improvement_summary": { "type": "string" }
+    },
+    "required": ["overall_skill_score", "skill_categories", "skill_gaps", "improvement_summary"],
+    "additionalProperties": false
+  },
+  "sample_fields": ["overall_skill_score", "skill_categories", "skill_gaps", "improvement_summary"]
+}

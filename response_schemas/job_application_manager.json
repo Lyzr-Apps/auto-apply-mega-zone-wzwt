@@ -1,0 +1,67 @@
+{
+  "agent_id": "69a29832b465805dc60ec97f",
+  "agent_name": "Job Application Manager",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "application_packages": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "job_title": { "type": "string" },
+            "company_name": { "type": "string" },
+            "location": { "type": "string" },
+            "portal_source": { "type": "string" },
+            "match_score": { "type": "number" },
+            "job_description_summary": { "type": "string" },
+            "experience_level": { "type": "string" },
+            "salary_range": { "type": "string" },
+            "key_requirements": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "tailored_resume": { "type": "string" },
+            "cover_letter": { "type": "string" },
+            "ats_keywords": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "skill_match_score": { "type": "number" },
+            "skill_gaps": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "match_explanation": { "type": "string" }
+          },
+          "required": ["job_title", "company_name", "location", "portal_source", "match_score", "job_description_summary", "experience_level", "salary_range", "key_requirements", "tailored_resume", "cover_letter", "ats_keywords", "skill_match_score", "skill_gaps", "match_explanation"],
+          "additionalProperties": false
+        }
+      },
+      "overall_summary": { "type": "string" },
+      "overall_skill_score": { "type": "number" },
+      "skill_categories": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category_name": { "type": "string" },
+            "score": { "type": "number" }
+          },
+          "required": ["category_name", "score"],
+          "additionalProperties": false
+        }
+      },
+      "top_recommendations": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "required": ["application_packages", "overall_summary", "overall_skill_score", "skill_categories", "top_recommendations"],
+    "additionalProperties": false
+  },
+  "sample_fields": ["application_packages", "overall_summary", "overall_skill_score", "skill_categories", "top_recommendations"]
+}
